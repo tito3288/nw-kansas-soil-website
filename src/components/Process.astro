@@ -1,0 +1,23 @@
+---
+const steps = [
+  { number: "01", title: "Call", body: "Tell us acres, crop, timing, and location." },
+  { number: "02", title: "Plan", body: "We match application rates to field goals." },
+  { number: "03", title: "Apply", body: "Clean delivery with careful field logistics." },
+  { number: "04", title: "Review", body: "Compare emergence, vigor, and soil response." },
+];
+---
+
+<section id="process" class="bg-surface px-4 py-20 text-surface-text">
+  <div class="mx-auto max-w-7xl">
+    <h2 class="font-heading text-4xl md:text-6xl">Four simple passes.</h2>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-4">
+      {steps.map((step) => (
+        <article class="reveal rounded-md bg-white p-6">
+          <h3 class="font-bold text-primary">{step.number} {step.title}</h3>
+          <p class="mt-3">{step.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

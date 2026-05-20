@@ -1,5 +1,19 @@
 ---
+import "../styles/global.css";
+import About from "../components/About.astro";
+import Benefits from "../components/Benefits.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+import Hero from "../components/Hero.astro";
+import Process from "../components/Process.astro";
+import Results from "../components/Results.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { theme } from "../lib/theme.config";
 
+const title = "NW Kansas Soil Amendment";
+const description =
+  "Paul and Tyler deliver high-quality compost extract to producers across Northwest Kansas, helping build healthier soils and stronger crops.";
+const canonicalUrl = "https://nw-kansas-soil.pages.dev/";
 ---
 
 <html lang="en">
@@ -7,11 +21,74 @@
 		<meta charset="utf-8" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Playfair+Display:wght@700;900&display=swap"
+			rel="stylesheet"
+		/>
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalUrl} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content="/nw-kansas-soil-logo.png" />
+		<meta name="theme-color" content={theme.colors.background} />
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<SiteHeader />
+		<main>
+			<Hero />
+			<About />
+			<Benefits />
+			<Process />
+			<Results />
+			<ContactCTA />
+		</main>
+		<SiteFooter />
+
+		<script>
+			const menuButton = document.querySelector("[data-menu-toggle]");
+			const mobileMenu = document.querySelector("[data-mobile-menu]");
+
+			menuButton?.addEventListener("click", () => {
+				const isOpen = menuButton.getAttribute("aria-expanded") === "true";
+				menuButton.setAttribute("aria-expanded", String(!isOpen));
+				menuButton.setAttribute("aria-label", isOpen ? "Open menu" : "Close menu");
+				mobileMenu?.classList.toggle("hidden", isOpen);
+			});
+
+			mobileMenu?.querySelectorAll("a").forEach((link) => {
+				link.addEventListener("click", () => {
+					menuButton?.setAttribute("aria-expanded", "false");
+					menuButton?.setAttribute("aria-label", "Open menu");
+					mobileMenu.classList.add("hidden");
+				});
+			});
+
+			const revealElements = document.querySelectorAll(".reveal");
+
+			if ("IntersectionObserver" in window) {
+				const observer = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add("on");
+								observer.unobserve(entry.target);
+							}
+						});
+					},
+					{ threshold: 0.12 },
+				);
+
+				revealElements.forEach((element) => observer.observe(element));
+			} else {
+				revealElements.forEach((element) => element.classList.add("on"));
+			}
+		</script>
 	</body>
 </html>

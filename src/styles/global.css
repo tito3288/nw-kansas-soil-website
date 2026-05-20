@@ -1,1 +1,71 @@
 @import "tailwindcss";
+
+@theme {
+  --color-primary: #0d9846;
+  --color-secondary: #75bd56;
+  --color-accent: #69b34c;
+  --color-highlight: #8dd36a;
+  --color-field: #6bb94e;
+  --color-background: #17130d;
+  --color-foreground: #f7f0e5;
+  --color-muted: #22180f;
+  --color-panel: #243019;
+  --color-surface: #f7f0e5;
+  --color-surface-muted: #e8dcc9;
+  --color-surface-text: #21170f;
+  --color-crop: #cfe9bf;
+  --font-heading: "Playfair Display", serif;
+  --font-body: "Inter", sans-serif;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-body);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease;
+}
+
+.reveal.on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

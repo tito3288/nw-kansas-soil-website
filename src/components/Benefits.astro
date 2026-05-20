@@ -1,0 +1,37 @@
+---
+const benefits = [
+  {
+    title: "Biology in the root zone",
+    body: "Supports microbial activity that helps cycle nutrients already in the field.",
+  },
+  {
+    title: "Moisture resilience",
+    body: "Designed to complement residue, infiltration, and soil structure goals.",
+  },
+  {
+    title: "Fits your rotation",
+    body: "Applied to wheat, corn, milo, soybeans, alfalfa, cover crops, and pasture.",
+  },
+];
+
+const crops = ["Winter wheat", "Corn", "Milo", "Soybeans", "Pasture"];
+---
+
+<section id="benefits" class="px-4 py-20">
+  <div class="mx-auto max-w-7xl">
+    <h2 class="font-heading text-4xl md:text-6xl">Why compost extract?</h2>
+
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {benefits.map((benefit) => (
+        <article class="reveal rounded-lg border border-white/10 bg-white/5 p-7">
+          <h3 class="text-xl font-bold text-secondary">{benefit.title}</h3>
+          <p class="mt-3 text-white/65">{benefit.body}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-8 flex flex-wrap gap-3 text-sm font-bold text-crop" aria-label="Supported crops">
+      {crops.map((crop) => <span class="rounded-full border border-secondary/40 px-4 py-2">{crop}</span>)}
+    </div>
+  </div>
+</section>

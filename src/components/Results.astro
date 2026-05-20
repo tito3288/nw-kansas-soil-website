@@ -1,0 +1,33 @@
+---
+const stats = [
+  {
+    value: "40+",
+    label: "NW Kansas fields served",
+    className: "bg-primary text-white",
+  },
+  {
+    value: "2–3",
+    label: "Common seasonal application windows",
+    className: "bg-white/10 text-foreground",
+    valueClassName: "text-secondary",
+  },
+];
+---
+
+<section id="results" class="px-4 py-20">
+  <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2">
+    <div class="reveal">
+      <h2 class="font-heading text-4xl md:text-6xl">Results farmers can see.</h2>
+      <p class="mt-5 text-white/65">“The treated acres had better color and held on longer through dry weeks.” — Sheridan County producer</p>
+    </div>
+
+    <div class="reveal grid gap-4 sm:grid-cols-2">
+      {stats.map((stat) => (
+        <article class:list={["rounded-lg p-8", stat.className]}>
+          <b class:list={["font-heading text-5xl", stat.valueClassName]}>{stat.value}</b>
+          <p>{stat.label}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
