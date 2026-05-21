@@ -45,10 +45,10 @@ const images = [
       </p>
     </div>
 
-    <div class="flex snap-x gap-4 overflow-x-auto pb-4 [scrollbar-color:var(--color-primary)_transparent]">
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {images.map((image) => (
-        <figure class="reveal min-w-[78vw] snap-start overflow-hidden rounded-lg border border-white/10 bg-white/5 sm:min-w-[22rem] lg:min-w-[24rem]">
-          <img src={image.src} alt={image.alt} class="h-72 w-full object-cover" loading="lazy" />
+        <figure class="reveal overflow-hidden rounded-lg border border-white/10 bg-white/5">
+          <img src={image.src} alt={image.alt} class="h-64 w-full object-cover sm:h-72" loading="lazy" />
           <figcaption class="flex items-center justify-between gap-4 p-4">
             <span class="font-bold text-foreground">{image.label}</span>
             <span class="h-2 w-2 rounded-full bg-primary"></span>
