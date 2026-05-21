@@ -1,27 +1,39 @@
 ---
 const benefits = [
   {
-    title: "Biology in the root zone",
-    body: "Supports microbial activity that helps cycle nutrients already in the field.",
+    title: "Reduce expensive inputs",
+    body: "Compost extract is built to help growers reduce synthetic inputs while maintaining yield goals.",
   },
   {
-    title: "Moisture resilience",
-    body: "Designed to complement residue, infiltration, and soil structure goals.",
+    title: "Improve soil structure",
+    body: "Natural microbes support structure, fertility, and water-holding capacity in hard-working acres.",
   },
   {
-    title: "Fits your rotation",
-    body: "Applied to wheat, corn, milo, soybeans, alfalfa, cover crops, and pasture.",
+    title: "Boost root development",
+    body: "Healthier biology in the root zone can promote increased root mass and crop resilience.",
+  },
+  {
+    title: "Improve drought resilience",
+    body: "Designed to complement residue, infiltration, and soil moisture goals in Northwest Kansas conditions.",
+  },
+  {
+    title: "Support biodiversity",
+    body: "Adds biology back into degraded soil to help farms grow with nature instead of against it.",
+  },
+  {
+    title: "Safe and eco-friendly",
+    body: "Chemical-free compost extract solutions that are safe for plants, people, and pets.",
   },
 ];
 
-const crops = ["Winter wheat", "Corn", "Milo", "Soybeans", "Pasture"];
+const crops = ["Corn", "Milo", "Wheat", "Soybeans", "Pasture", "And more"];
 ---
 
-<section id="benefits" class="px-4 py-20">
+<section id="benefits" class="px-4 py-16">
   <div class="mx-auto max-w-7xl">
     <h2 class="font-heading text-4xl md:text-6xl">Why compost extract?</h2>
 
-    <div class="mt-10 grid gap-5 md:grid-cols-3">
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
       {benefits.map((benefit) => (
         <article class="reveal rounded-lg border border-white/10 bg-white/5 p-7">
           <h3 class="text-xl font-bold text-secondary">{benefit.title}</h3>

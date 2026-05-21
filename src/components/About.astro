@@ -1,40 +1,36 @@
 ---
 const contacts = [
   {
-    name: "Paul",
-    phone: "(785) 555-0132",
-    href: "tel:17855550132",
-    detail: "Field application & trials",
+    name: "Paul Flanders",
+    detail: "Co-owner",
   },
   {
-    name: "Tyler",
-    phone: "(785) 555-0189",
-    href: "tel:17855550189",
-    detail: "Soil plans & logistics",
+    name: "Tyler Johnson",
+    detail: "Co-owner",
   },
 ];
 ---
 
-<section id="about" class="bg-muted px-4 py-20">
+<section id="about" class="bg-muted px-4 py-16">
   <div class="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3">
     <div class="reveal lg:col-span-1">
-      <p class="text-sm uppercase tracking-[.25em] text-secondary">Owner operators</p>
-      <h2 class="mt-3 font-heading text-4xl md:text-5xl">Local service, field-first guidance.</h2>
+      <p class="text-sm uppercase tracking-[.25em] text-secondary">Local & family-owned</p>
+      <h2 class="mt-3 font-heading text-4xl md:text-5xl">Here when the grower needs us.</h2>
     </div>
 
     <div class="reveal rounded-lg bg-surface p-8 text-muted lg:col-span-2">
-      <p class="text-lg leading-8">
-        NW Kansas Soil Amendment helps farms add biology back into hard-working acres with compost extract applications timed around crop plans, residue, moisture, and goals.
+      <p class="text-lg leading-8 font-semibold">
+        NW Kansas Soil Amendment brings degraded soil back to life with compost extract that delivers a rush of natural microbes to support structure, fertility, and water-holding capacity.
+      </p>
+      <p class="mt-4 leading-7">
+        Since 2023, Paul and Tyler have applied compost extract across their own fields and for producers across Northwest Kansas. Their goal is simple: help growers maintain productivity, reduce synthetic inputs, and build stronger land side by side.
       </p>
 
       <div class="mt-8 grid gap-4 sm:grid-cols-2">
         {contacts.map((contact) => (
           <div class="rounded-md bg-surface-muted p-5">
             <b>{contact.name}</b>
-            <p>
-              <a class="underline-offset-4 hover:underline" href={contact.href}>{contact.phone}</a><br />
-              {contact.detail}
-            </p>
+            <p>{contact.detail}</p>
           </div>
         ))}
       </div>

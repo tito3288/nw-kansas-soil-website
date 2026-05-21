@@ -1,0 +1,60 @@
+---
+const images = [
+  {
+    src: "/results/root-mass.jpg",
+    alt: "Corn plant root mass after compost extract application",
+    label: "Root development",
+  },
+  {
+    src: "/results/earthworm-soil.jpg",
+    alt: "Earthworm in healthy soil held in a hand",
+    label: "Living soil biology",
+  },
+  {
+    src: "/results/soil-comparison.jpg",
+    alt: "Hands holding soil and plant roots for field comparison",
+    label: "Field checks",
+  },
+  {
+    src: "/results/grower-setup.jpg",
+    alt: "Growers gathered around compost extract application equipment",
+    label: "Local setup support",
+  },
+  {
+    src: "/results/tote-setup.jpg",
+    alt: "Compost extract tote and delivery setup",
+    label: "Application logistics",
+  },
+  {
+    src: "/results/field-stand.jpg",
+    alt: "Northwest Kansas crop field with residue and standing corn",
+    label: "NW Kansas acres",
+  },
+];
+---
+
+<section id="visuals" class="border-y border-white/10 bg-background px-4 py-8">
+  <div class="mx-auto max-w-7xl">
+    <div class="mb-5 flex flex-col gap-2 md:flex-row md:items-end md:justify-between">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[.25em] text-secondary">Visual results & setups</p>
+        <h2 class="mt-2 font-heading text-3xl md:text-5xl">Field proof without the sales fog.</h2>
+      </div>
+      <p class="max-w-xl text-white/65">
+        Photos from roots, soil biology, equipment, and field work help show what compost extract is doing acre by acre.
+      </p>
+    </div>
+
+    <div class="flex snap-x gap-4 overflow-x-auto pb-4 [scrollbar-color:var(--color-primary)_transparent]">
+      {images.map((image) => (
+        <figure class="reveal min-w-[78vw] snap-start overflow-hidden rounded-lg border border-white/10 bg-white/5 sm:min-w-[22rem] lg:min-w-[24rem]">
+          <img src={image.src} alt={image.alt} class="h-72 w-full object-cover" loading="lazy" />
+          <figcaption class="flex items-center justify-between gap-4 p-4">
+            <span class="font-bold text-foreground">{image.label}</span>
+            <span class="h-2 w-2 rounded-full bg-primary"></span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
